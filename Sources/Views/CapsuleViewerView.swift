@@ -64,21 +64,28 @@ struct CapsuleViewerView: View {
     @ViewBuilder
     private func content(for capsule: TimeCapsule) -> some View {
         let now = clock.now()
-        let state = capsule.state(now: now)
+        if capsule.state(now: now) == .sealed {
+            // 封着的时候每秒重算一次：倒计时在走，到点那一刻会自动翻成「可以揭开」
+            TimelineView(.periodic(from: Date(), by: 1)) { _ in
+                detail(capsule, now: clock.now())
+            }
+        } else {
+            detail(capsule, now: now)
+        }
+    }
 
-        ScrollView {
+    private func detail(_ capsule: TimeCapsule, now: Date) -> some View {
+        let state = capsule.state(now: now)
+        return ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 hero(for: capsule, state: state, now: now)
 
                 switch state {
                 case .sealed:
-                    TimelineView(.periodic(from: Date(), by: 1)) { _ in
-                        let live = clock.now()
-                        VStack(spacing: 14) {
-                            CountdownStrip(countdown: capsule.countdown(now: live))
-                                .frame(maxWidth: .infinity)
-                            lockedNote(live: live, capsule: capsule)
-                        }
+                    VStack(spacing: 14) {
+                        CountdownStrip(countdown: capsule.countdown(now: now))
+                            .frame(maxWidth: .infinity)
+                        lockedNote(live: now, capsule: capsule)
                     }
                 case .ready:
                     readyBlock(capsule: capsule, now: now)
