@@ -16,11 +16,15 @@ struct ProPaywallView: View {
                         .tracking(2.6)
                         .foregroundStyle(Theme.brass)
 
-                    Text("¥8.00 / $0.99 终身版")
-                        .font(Theme.display(24, weight: .bold))
+                    Text("¥8.00 / $0.99 终身版 · 一次买断")
+                        .font(Theme.display(21, weight: .bold))
                         .foregroundStyle(Theme.ink)
+                        .multilineTextAlignment(.center)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.8)
+                        .padding(.horizontal, 18)
 
-                    Text("一次买断 · 无订阅、无续费")
+                    Text("无订阅、无续费 · 支持家人共享")
                         .font(.system(size: 13))
                         .foregroundStyle(Theme.muted)
 
