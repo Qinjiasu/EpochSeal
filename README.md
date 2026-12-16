@@ -54,6 +54,7 @@ EpochSeal/
 │  ├─ Info.plist
 │  ├─ EpochSeal.storekit            # 本地内购配置（$0.99 终身，无订阅组）
 │  ├─ AppIcon-1024.png              # 1024×1024 RGB，无 alpha
+│  ├─ PrivacyInfo.xcprivacy         # 隐私清单：UserDefaults / 开机时长，无追踪、无收集
 │  ├─ Assets.xcassets/              # AppIcon + AccentColor（火漆红）
 │  ├─ zh-Hans.lproj/InfoPlist.strings
 │  └─ en.lproj/InfoPlist.strings
