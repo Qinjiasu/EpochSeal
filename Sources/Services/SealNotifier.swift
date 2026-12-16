@@ -55,7 +55,7 @@ final class SealNotifier: ObservableObject {
     }
 
     /// 按当前档案重排通知：先撤旧的，再给还没到期的封存胶囊各排一条。
-    func sync(capsules: [Capsule], enabled: Bool, now: Date) async {
+    func sync(capsules: [TimeCapsule], enabled: Bool, now: Date) async {
         await refreshStatus()
         await cancelScheduled()
         guard enabled else {

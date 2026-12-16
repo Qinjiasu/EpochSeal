@@ -7,7 +7,7 @@ final class CapsuleStore: ObservableObject {
     /// 免费版最多封存几颗（示例胶囊不算）。
     static let freeLimit = 2
 
-    @Published private(set) var capsules: [Capsule] = []
+    @Published private(set) var capsules: [TimeCapsule] = []
     @Published private(set) var lastError: String?
 
     private let fileName = "capsules.json"
@@ -31,7 +31,7 @@ final class CapsuleStore: ObservableObject {
         guard let data = try? Data(contentsOf: fileURL) else { return }
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
-        capsules = (try? decoder.decode([Capsule].self, from: data)) ?? []
+        capsules = (try? decoder.decode([TimeCapsule].self, from: data)) ?? []
     }
 
     private func persist() {
@@ -60,8 +60,8 @@ final class CapsuleStore: ObservableObject {
         CapsuleStats(capsules: capsules, now: now)
     }
 
-    func filtered(_ filter: CapsuleFilter, now: Date) -> [Capsule] {
-        let visible: [Capsule]
+    func filtered(_ filter: CapsuleFilter, now: Date) -> [TimeCapsule] {
+        let visible: [TimeCapsule]
         switch filter {
         case .all:
             visible = capsules
@@ -83,7 +83,7 @@ final class CapsuleStore: ObservableObject {
         }
     }
 
-    private func rank(_ capsule: Capsule, now: Date) -> Int {
+    private func rank(_ capsule: TimeCapsule, now: Date) -> Int {
         switch capsule.state(now: now) {
         case .sealed: return 0
         case .ready: return 1
@@ -106,7 +106,7 @@ final class CapsuleStore: ObservableObject {
               unlockAt: Date,
               sealedAt: Date,
               imageData: Data?,
-              standardTime: Bool) -> Capsule? {
+              standardTime: Bool) -> TimeCapsule? {
         let id = UUID()
         var imageName: String?
         if let imageData {
@@ -117,7 +117,7 @@ final class CapsuleStore: ObservableObject {
                 return nil
             }
         }
-        let capsule = Capsule(id: id,
+        let capsule = TimeCapsule(id: id,
                               title: title,
                               mood: mood,
                               body: body,
@@ -145,7 +145,7 @@ final class CapsuleStore: ObservableObject {
         persist()
     }
 
-    func capsule(_ id: UUID) -> Capsule? {
+    func capsule(_ id: UUID) -> TimeCapsule? {
         capsules.first { $0.id == id }
     }
 
@@ -159,7 +159,7 @@ final class CapsuleStore: ObservableObject {
             return
         }
         let now = Date()
-        let openedSample = Capsule(
+        let openedSample = TimeCapsule(
             title: "给一年后的你",
             mood: .futureSelf,
             body: """
@@ -173,7 +173,7 @@ final class CapsuleStore: ObservableObject {
             unlockAt: now.addingTimeInterval(-300),
             isDemo: true
         )
-        let sealedSample = Capsule(
+        let sealedSample = TimeCapsule(
             title: "100 天后，看看自己走了多远",
             mood: .goal,
             body: """

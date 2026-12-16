@@ -52,7 +52,7 @@ enum CapsuleState {
 }
 
 /// 一颗时间胶囊。正文与图片只有在开封之后才会被读到界面上。
-struct Capsule: Identifiable, Codable, Hashable {
+struct TimeCapsule: Identifiable, Codable, Hashable {
     var id: UUID
     var title: String
     var mood: MoodTag
@@ -118,7 +118,7 @@ struct CapsuleStats {
     var opened = 0
     var sealedDays = 0
 
-    init(capsules: [Capsule], now: Date) {
+    init(capsules: [TimeCapsule], now: Date) {
         for capsule in capsules {
             switch capsule.state(now: now) {
             case .sealed, .ready:

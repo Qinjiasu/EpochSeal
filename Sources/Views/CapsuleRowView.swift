@@ -4,7 +4,7 @@ import SwiftUI
 struct CapsuleRowView: View {
     @EnvironmentObject private var clock: NetworkClock
 
-    let capsule: Capsule
+    let capsule: TimeCapsule
     var action: () -> Void
 
     private var state: CapsuleState { capsule.state(now: clock.now()) }

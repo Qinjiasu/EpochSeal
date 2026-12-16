@@ -138,7 +138,8 @@ final class NetworkClock: ObservableObject {
                 return
             }
         }
-        status = anchor == nil ? .unverified : .offline
+        // 一个来源都没通：不管是第一次还是第 n 次，都算这次离线
+        status = .offline
         if let anchor { source = anchor.source }
     }
 

@@ -40,6 +40,15 @@ struct ComposerView: View {
 
     private var minUnlock: Date { clock.now().addingTimeInterval(5) }
 
+    /// 手动改日期就取消快捷按钮的高亮；快捷按钮自己写 `unlockAt`，不走这个绑定。
+    private var unlockBinding: Binding<Date> {
+        Binding(get: { unlockAt },
+                set: { newValue in
+                    unlockAt = newValue
+                    quick = nil
+                })
+    }
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -199,13 +208,10 @@ struct ComposerView: View {
                 }
             }
 
-            DatePicker("解锁时间", selection: $unlockAt, in: minUnlock..., displayedComponents: [.date, .hourAndMinute])
+            DatePicker("解锁时间", selection: unlockBinding, in: minUnlock..., displayedComponents: [.date, .hourAndMinute])
                 .datePickerStyle(.compact)
                 .labelsHidden()
                 .environment(\.locale, Locale(identifier: "zh_Hans_CN"))
-                .onChange(of: unlockAt) { _, _ in
-                    quick = nil
-                }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
                 .frame(maxWidth: .infinity, alignment: .leading)

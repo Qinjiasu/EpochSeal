@@ -59,7 +59,7 @@ EpochSeal/
 │  └─ en.lproj/InfoPlist.strings
 ├─ Sources/
 │  ├─ EpochSealApp.swift
-│  ├─ Models/Capsule.swift          # Capsule / MoodTag / CapsuleState / CapsuleStats
+│  ├─ Models/TimeCapsule.swift      # TimeCapsule / MoodTag / CapsuleState / CapsuleStats
 │  ├─ Services/
 │  │  ├─ NetworkClock.swift         # 多源校时 + 单调锚点
 │  │  ├─ CapsuleStore.swift         # 本地档案柜（JSON + 图片目录）
@@ -73,6 +73,7 @@ EpochSeal/
 │     ├─ ProPaywallView.swift · SettingsView.swift
 │     └─ Common/Components.swift    # 火漆、筛选胶囊、倒计时、页脚
 ├─ scripts/make_icon.py             # 1024 图标生成脚本（PIL）
+├─ scripts/asc_setup.py             # ASC：注册 Bundle ID + 生成 App Store 描述文件
 └─ docs/                            # GitHub Pages：首页 / 隐私政策 / 支持
 ```
 

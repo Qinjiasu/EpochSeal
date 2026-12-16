@@ -14,7 +14,7 @@ struct CapsuleViewerView: View {
     @State private var exportURL: URL?
     @State private var copied = false
 
-    private var capsule: Capsule? { store.capsule(capsuleID) }
+    private var capsule: TimeCapsule? { store.capsule(capsuleID) }
 
     var body: some View {
         NavigationStack {
@@ -62,7 +62,7 @@ struct CapsuleViewerView: View {
     }
 
     @ViewBuilder
-    private func content(for capsule: Capsule) -> some View {
+    private func content(for capsule: TimeCapsule) -> some View {
         let now = clock.now()
         let state = capsule.state(now: now)
 
@@ -122,7 +122,7 @@ struct CapsuleViewerView: View {
 
     // MARK: - 上半部分
 
-    private func hero(for capsule: Capsule, state: CapsuleState, now: Date) -> some View {
+    private func hero(for capsule: TimeCapsule, state: CapsuleState, now: Date) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .center, spacing: 14) {
                 WaxSeal(broken: state != .sealed, size: 76)
@@ -184,7 +184,7 @@ struct CapsuleViewerView: View {
 
     // MARK: - 未到期
 
-    private func lockedNote(live: Date, capsule: Capsule) -> some View {
+    private func lockedNote(live: Date, capsule: TimeCapsule) -> some View {
         VStack(alignment: .leading, spacing: 9) {
             HStack(spacing: 7) {
                 Image(systemName: "lock.fill")
@@ -212,7 +212,7 @@ struct CapsuleViewerView: View {
 
     // MARK: - 到期可揭
 
-    private func readyBlock(capsule: Capsule, now: Date) -> some View {
+    private func readyBlock(capsule: TimeCapsule, now: Date) -> some View {
         VStack(spacing: 12) {
             HStack(spacing: 7) {
                 Image(systemName: "checkmark")
@@ -244,7 +244,7 @@ struct CapsuleViewerView: View {
 
     // MARK: - 已开封
 
-    private func openedBlock(capsule: Capsule) -> some View {
+    private func openedBlock(capsule: TimeCapsule) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 12) {
                 Text(capsule.body)
@@ -317,7 +317,7 @@ struct CapsuleViewerView: View {
 
     // MARK: - 动作
 
-    private func breakSeal(_ capsule: Capsule) {
+    private func breakSeal(_ capsule: TimeCapsule) {
         guard !breaking else { return }
         breaking = true
         UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
