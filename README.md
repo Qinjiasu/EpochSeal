@@ -15,11 +15,15 @@
 | 支持邮箱 | gegesuiyuan@gmail.com |
 | 常驻入口 | `https://x.com/Qgg1688` |
 
-## 构建状态
+## 构建与发布
 
 - 工程与 `BillPulse` / `DropLedger` / `SnapBox` 同一套约定：`project.yml` + `GENERATE_INFOPLIST_FILE: NO` + `INFOPLIST_FILE: Resources/Info.plist`。
-- `.github/workflows/build.yml` 在 `macos-15` 上跑 Release 构建（checkout → `xcodebuild -version` → `brew install xcodegen` → `xcodegen generate` → `xcodebuild build ... CODE_SIGNING_ALLOWED=NO`）。
-- GitHub Pages：<https://qinjiasu.github.io/EpochSeal/>、[隐私政策](https://qinjiasu.github.io/EpochSeal/privacy-policy.html)、[技术支持](https://qinjiasu.github.io/EpochSeal/support.html)。
+- 本仓库**不放自己的 CI 工作流**：签名与上传由 `Qinjiasu/ValuesCalc` 仓库里的统一打包工作流（`scripts/release_all.sh` + `SIGNING_KEY`）一次编译多款 App 完成。
+- GitHub Pages 已用 `gh-pages` 分支（内容即 `docs/` 根目录，另带 `.nojekyll`）自动开启并构建完成，三页均 HTTP 200：
+  - <https://qinjiasu.github.io/EpochSeal/>
+  - [隐私政策](https://qinjiasu.github.io/EpochSeal/privacy-policy.html)
+  - [技术支持](https://qinjiasu.github.io/EpochSeal/support.html)
+- 改 `docs/` 后记得同步到 `gh-pages` 分支（Pages 实际发布的是那一支）。
 
 ## 快速开始
 
@@ -75,7 +79,7 @@ EpochSeal/
 │     └─ Common/Components.swift    # 火漆、筛选胶囊、倒计时、页脚
 ├─ scripts/make_icon.py             # 1024 图标生成脚本（PIL）
 ├─ scripts/asc_setup.py             # ASC：注册 Bundle ID + 生成 App Store 描述文件
-└─ docs/                            # GitHub Pages：首页 / 隐私政策 / 支持
+└─ docs/                            # Pages 源文件：首页 / 隐私政策 / 支持（同步到 gh-pages 分支）
 ```
 
 ## 数据布局
