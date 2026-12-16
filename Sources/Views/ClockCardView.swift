@@ -165,11 +165,14 @@ struct ClockDial: View {
                     .stroke(Color.white.opacity(0.30),
                             style: StrokeStyle(lineWidth: 2.2, dash: [1.6, 3.2]))
                     .padding(size * 0.08)
-                Capsule()
-                    .fill(Theme.proGold)
-                    .frame(width: 2.2, height: size * 0.30)
-                    .offset(y: -size * 0.15)
-                    .rotationEffect(.degrees(angle))
+                ZStack {
+                    Capsule()
+                        .fill(Theme.proGold)
+                        .frame(width: 2.2, height: size * 0.30)
+                        .offset(y: -size * 0.15)
+                }
+                .frame(width: size, height: size)
+                .rotationEffect(.degrees(angle))
                 Circle()
                     .fill(Theme.proGold)
                     .frame(width: 5, height: 5)
