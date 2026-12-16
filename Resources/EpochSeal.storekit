@@ -1,0 +1,43 @@
+{
+  "identifier" : "E5Q8M2TK",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : true,
+      "internalID" : "4713119902",
+      "localizations" : [
+        {
+          "description" : "解锁无限时间胶囊、图片附件与到期本地通知",
+          "displayName" : "EpochSeal Pro 终身版",
+          "locale" : "zh_CN"
+        },
+        {
+          "description" : "Unlock unlimited time capsules, photo attachments and unlock-day reminders",
+          "displayName" : "EpochSeal Pro Lifetime",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.qgg.epochseal.pro.lifetime",
+      "referenceName" : "EpochSeal Pro Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "zh_CN",
+    "_storefront" : "CHN",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

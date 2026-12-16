@@ -1,0 +1,5 @@
+/* 简体中文：显示名称与版权 */
+"CFBundleDisplayName" = "EpochSeal";
+"CFBundleName" = "EpochSeal";
+"NSHumanReadableCopyright" = "© 2026 xiangqin cao";
+"NSPhotoLibraryUsageDescription" = "选一张照片随信件一起封存，图片只保存在这台 iPhone 上。";

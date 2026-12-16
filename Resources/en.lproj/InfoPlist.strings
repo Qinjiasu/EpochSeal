@@ -1,0 +1,5 @@
+/* English: display name, copyright and photo access */
+"CFBundleDisplayName" = "EpochSeal";
+"CFBundleName" = "EpochSeal";
+"NSHumanReadableCopyright" = "© 2026 xiangqin cao";
+"NSPhotoLibraryUsageDescription" = "Attach a photo to the letter you seal. The image stays on this iPhone.";

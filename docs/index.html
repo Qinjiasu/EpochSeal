@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EpochSeal · 联网校时时间胶囊</title>
+  <style>
+    :root { --ink:#1A2130; --muted:#84796A; --wax:#A32B25; --brass:#8F6224; --ok:#2C7551; --line:#DCD2BE; --paper:#EDE4D4; --card:#FBF7EF; }
+    * { box-sizing:border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif; line-height:1.68; max-width:720px; margin:0 auto; padding:40px 20px 60px; color:var(--ink); background:var(--paper); }
+    h1 { font-family:Georgia,"Songti SC",serif; font-size:31px; font-weight:800; margin:0 0 6px; letter-spacing:.3px; }
+    .sub { color:var(--muted); font-size:15px; margin:0 0 24px; }
+    .badge { display:inline-block; background:#F6E3DE; color:#8E2A22; border-radius:999px; padding:3px 10px; font-size:12px; font-weight:700; margin-bottom:14px; letter-spacing:.3px; }
+    a.card { display:block; text-decoration:none; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-bottom:14px; color:var(--ink); }
+    a.card strong { display:block; font-size:17px; margin-bottom:4px; }
+    a.card span { font-size:14px; color:var(--muted); }
+    ul.features { padding-left:18px; font-size:14.5px; color:#495264; }
+    ul.features li { margin:6px 0; }
+    .note { font-size:13px; color:var(--muted); border-left:3px solid var(--wax); padding:2px 0 2px 12px; margin:22px 0; }
+    .row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin:22px 0; }
+    .tile { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+    .tile b { display:block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:16px; }
+    .tile span { font-size:12px; color:var(--muted); }
+    footer { margin-top:32px; font-size:13px; color:#84796A; border-top:1px solid var(--line); padding-top:16px; }
+    footer a { color:var(--brass); text-decoration:none; font-weight:600; }
+    @media (prefers-color-scheme: dark) {
+      body { background:#080C13; color:#EDE6D6; --muted:#8A93A4; --line:#2C3546; --card:#111826; }
+      a.card { background:#111826; color:#EDE6D6; }
+      ul.features { color:#B7BECD; }
+      .tile { background:#111826; }
+      .badge { background:#331B18; color:#F09A8E; }
+      .note { color:#8A93A4; }
+    }
+  </style>
+</head>
+<body>
+  <span class="badge">iOS 17+ · 全本地 · 无账号</span>
+  <h1>EpochSeal</h1>
+  <p class="sub">联网校时的时间胶囊：写一封信，设一个解锁时间，盖上火漆。不到那一天，改手机时间也偷看不到。</p>
+
+  <ul class="features">
+    <li><strong>真·联网校时</strong>：启动时向 okx、Cloudflare、Apple 轮流要一次标准时间，算好延迟再对时；断网就老实标成「离线本机时钟，待联网解锁」。</li>
+    <li><strong>火漆封存，严格锁定</strong>：未到解锁时间，App 里只显示标题、封存日与倒计时，正文和图片根本不会被读出来给你看。</li>
+    <li><strong>改系统时间也没用</strong>：校准结果同时记成「服务器时间 + 开机时长」，把手机时间往回调只会让火漆锁得更久。</li>
+    <li><strong>到期揭封</strong>：到点揭掉火漆读信，可以复制正文，也可以导出 .txt 通过分享面板存走。</li>
+    <li><strong>到期本地通知（Pro）</strong>：到点由系统在本机提醒你回来开封，通知不经过任何服务器。</li>
+    <li><strong>图片一起封（Pro）</strong>：照片压好存进本机沙盒，和信一起锁到解锁那天。</li>
+  </ul>
+
+  <div class="row">
+    <div class="tile"><b>4 类</b><span>致未来的自己 / 目标立誓 / 纪念留存 / 秘密存档</span></div>
+    <div class="tile"><b>2000 字</b><span>一封够长的信</span></div>
+    <div class="tile"><b>$0.99</b><span>一次性买断，终身使用</span></div>
+  </div>
+
+  <div class="note">EpochSeal 没有服务器后端：胶囊正文、图片与统计都只写在你的 iPhone 上，校时只取一个时间戳，不发送内容。</div>
+
+  <a class="card" href="privacy-policy.html">
+    <strong>隐私政策</strong>
+    <span>EpochSeal 处理（以及完全不处理）哪些数据</span>
+  </a>
+
+  <a class="card" href="support.html">
+    <strong>技术支持</strong>
+    <span>常见问题、免费额度、校时与通知说明、联系方式</span>
+  </a>
+
+  <footer>
+    © 2026 xiangqin cao · 作者 <a href="https://x.com/Qgg1688">@Qgg1688</a> · 支持邮箱 <a href="mailto:gegesuiyuan@gmail.com">gegesuiyuan@gmail.com</a>
+  </footer>
+</body>
+</html>

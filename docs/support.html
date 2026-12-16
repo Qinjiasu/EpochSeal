@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EpochSeal 技术支持</title>
+  <style>
+    :root { --ink:#1A2130; --muted:#84796A; --wax:#A32B25; --brass:#8F6224; --ok:#2C7551; --line:#DCD2BE; --paper:#EDE4D4; --card:#FBF7EF; }
+    * { box-sizing:border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif; line-height:1.75; max-width:720px; margin:0 auto; padding:40px 20px 60px; color:var(--ink); background:var(--paper); }
+    h1 { font-family:Georgia,"Songti SC",serif; font-size:28px; font-weight:800; margin:0 0 6px; }
+    h2 { font-size:16.5px; margin:24px 0 6px; }
+    .sub { color:var(--muted); font-size:13.5px; margin:0 0 20px; }
+    p, li { font-size:14.5px; color:#3C4557; }
+    ul { padding-left:20px; }
+    li { margin:4px 0; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:14px 0; }
+    .card b { display:block; margin-bottom:4px; }
+    .k { color:var(--wax); font-weight:700; }
+    a { color:var(--brass); }
+    footer { margin-top:32px; font-size:12.5px; color:var(--muted); border-top:1px solid var(--line); padding-top:14px; }
+    @media (prefers-color-scheme: dark) {
+      body { background:#080C13; color:#EDE6D6; --muted:#8A93A4; --line:#2C3546; --card:#111826; }
+      p, li { color:#B7BECD; }
+      .card { background:#111826; }
+    }
+  </style>
+</head>
+<body>
+  <h1>EpochSeal 技术支持</h1>
+  <p class="sub">联网校时时间胶囊 · 版本 1.0.0 · 支持 iOS 17 及以上</p>
+
+  <div class="card">
+    <b>联系我们</b>
+    写信到 <a href="mailto:gegesuiyuan@gmail.com">gegesuiyuan@gmail.com</a>（一般在 1–2 个工作日内回），或在 X 上找 <a href="https://x.com/Qgg1688">@Qgg1688</a>。反馈时带上机型、iOS 版本和出问题的胶囊标题，会快很多。
+  </div>
+
+  <h2>它到底是干什么的</h2>
+  <p>EpochSeal 让你写一封给未来的信，盖上火漆、设一个解锁时间封存起来。没到期之前，App 只显示标题、封存日与倒计时；到期后才允许揭开封存、读到正文与图片。</p>
+
+  <h2>常见问题</h2>
+
+  <p><span class="k">Q：改手机时间能提前看到吗？</span><br>
+  A：不能。App 启动时会向 okx / Cloudflare / Apple 这些公开时间接口要标准时间，算上网络往返后对准；封存那一刻起就按标准时间算。校准结果还会记成「服务器时间 + 开机时长」，把系统时间往回调只会让火漆锁得更久。</p>
+
+  <p><span class="k">Q：表盘上写「离线本机时钟，待联网解锁」是什么意思？</span><br>
+  A：表示这次一个时间服务器都没连上，倒计时暂时按本机时钟走。联网后点一下表盘上的校时胶囊（或在设置里点「立即校准」）就会恢复标准时间；离线期间不会凭空解锁。</p>
+
+  <p><span class="k">Q：免费版能封几颗？</span><br>
+  A：2 颗。点「+」封第 3 颗时会弹出 Pro 付费墙。已经封好的胶囊不会因为额度到期而失效。</p>
+
+  <p><span class="k">Q：Pro 多了什么？</span><br>
+  A：无限胶囊、图片附件、到期本地通知，还有家人共享。¥8.00 / $0.99，一次买断，没有订阅和续费。</p>
+
+  <p><span class="k">Q：买了新手机，胶囊还在吗？</span><br>
+  A：胶囊只存在本机，不随 iCloud 同步。换机前请先在已开封的胶囊里用「导出 .txt」存走信件；封存中的胶囊无法导出（这正是锁定的一部分）。</p>
+
+  <p><span class="k">Q：没收到到期通知？</span><br>
+  A：依次检查：设置页「到期提醒」是不是「已开启」；系统设置 → 通知 → EpochSeal 是否允许；这颗胶囊是不是在你开启通知之前就封好了——重新进一次 App 会补排。通知是 Pro 功能。</p>
+
+  <p><span class="k">Q：怎么恢复购买？</span><br>
+  A：设置页最下方「恢复购买」，或在付费墙里点「恢复购买」。用的是同一个 Apple ID 就行。</p>
+
+  <p><span class="k">Q：删掉的胶囊能找回吗？</span><br>
+  A：不能。删除会连同正文、图片和到期提醒一起去掉，App 没有云端备份。</p>
+
+  <h2>隐私</h2>
+  <p>没有账号、不需要登录，不做追踪。详见 <a href="privacy-policy.html">隐私政策</a>。</p>
+
+  <footer>© 2026 xiangqin cao · EpochSeal · <a href="index.html">返回首页</a></footer>
+</body>
+</html>
