@@ -12,6 +12,8 @@ struct HomeView: View {
     @State private var filter: CapsuleFilter = .all
     @State private var now = Date()
     @State private var sheet: HomeSheet?
+    @State private var shareItems: ShareItems?
+    @State private var sealShareID: UUID?
 
     private let ticker = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
@@ -29,6 +31,12 @@ struct HomeView: View {
                 statsRow
                     .padding(.horizontal, 14)
                     .padding(.top, 12)
+
+                if sealShareID != nil {
+                    sealShareCard
+                        .padding(.horizontal, 14)
+                        .padding(.top, 12)
+                }
 
                 filterRow
                     .padding(.top, 14)
@@ -89,15 +97,17 @@ struct HomeView: View {
             }
         }
         .sheet(item: $sheet) { target in
-            switch target {
-            case .composer:
-                ComposerView()
-            case .settings:
-                SettingsView()
-            case .viewer(let id):
-                CapsuleViewerView(capsuleID: id)
-            case .paywall(let reason):
-                ProPaywallView(reason: reason)
+            sheetContent(target)
+                .appAppearance()
+        }
+        .sheet(item: $shareItems) { payload in
+            ActivityShareSheet(items: payload.items)
+                .appAppearance()
+        }
+        .onChange(of: store.lastSealedID) { _, sealed in
+            guard sealed != nil else { return }
+            withAnimation(.easeOut(duration: 0.2)) {
+                sealShareID = sealed
             }
         }
         .onReceive(ticker) { date in
@@ -144,6 +154,8 @@ struct HomeView: View {
 
             Spacer(minLength: 6)
 
+            ThemeToggleButton(size: 32)
+
             ProChip(isPro: storeManager.isPro) {
                 if !storeManager.isPro {
                     sheet = .paywall("解锁无限胶囊、图片附件与到期通知")
@@ -153,6 +165,67 @@ struct HomeView: View {
     }
 
     // MARK: - 三联数字
+
+    /// 封存成功后递上来的分享卡：只分享纪念卡，正文一个字都不带。
+    private var sealShareCard: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                WaxSeal(broken: false, size: 26)
+                Text("刚封好的胶囊，记下这一刻")
+                    .font(.system(size: 13.5, weight: .bold))
+                    .foregroundStyle(Theme.ink)
+                Spacer(minLength: 4)
+                Button {
+                    dismissSealShare()
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 10, weight: .bold))
+                        .foregroundStyle(Theme.muted)
+                        .frame(width: 22, height: 22)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("关掉这张分享卡")
+            }
+
+            Text("分享一张封存纪念卡给朋友：只显示封存时长与解锁时刻，信里的内容一个字也不会带出去。")
+                .font(.system(size: 11.5))
+                .foregroundStyle(Theme.muted)
+                .fixedSize(horizontal: false, vertical: true)
+
+            HStack(spacing: 8) {
+                Button {
+                    shareSealedCapsule()
+                } label: {
+                    HStack(spacing: 4) {
+                        Image(systemName: "square.and.arrow.up")
+                            .font(.system(size: 11, weight: .semibold))
+                        Text("分享封存纪念卡")
+                            .font(.system(size: 12, weight: .bold))
+                    }
+                    .foregroundStyle(Color(hex: "FFF6EE"))
+                    .padding(.horizontal, 11)
+                    .frame(height: 30)
+                    .background(RoundedRectangle(cornerRadius: 9).fill(Theme.wax))
+                }
+                .buttonStyle(.plain)
+
+                Button {
+                    dismissSealShare()
+                } label: {
+                    Text("先不用")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(Theme.muted)
+                        .padding(.horizontal, 8)
+                        .frame(height: 30)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 15).fill(Theme.card))
+        .overlay(RoundedRectangle(cornerRadius: 15).stroke(Theme.wax.opacity(0.26), lineWidth: 1))
+    }
 
     private var stats: CapsuleStats { store.stats(now: clock.now()) }
 
@@ -262,6 +335,32 @@ struct HomeView: View {
     }
 
     // MARK: - 动作
+
+    @ViewBuilder
+    private func sheetContent(_ target: HomeSheet) -> some View {
+        switch target {
+        case .composer:
+            ComposerView()
+        case .settings:
+            SettingsView()
+        case .viewer(let id):
+            CapsuleViewerView(capsuleID: id)
+        case .paywall(let reason):
+            ProPaywallView(reason: reason)
+        }
+    }
+
+    private func shareSealedCapsule() {
+        guard let id = sealShareID, let capsule = store.capsule(id) else { return }
+        shareItems = SealShareItems.sealed(capsule, now: clock.now())
+        dismissSealShare()
+    }
+
+    private func dismissSealShare() {
+        withAnimation(.easeOut(duration: 0.2)) {
+            sealShareID = nil
+        }
+    }
 
     private func startSealing() {
         if store.canSealAnother(isPro: storeManager.isPro) {

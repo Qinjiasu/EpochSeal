@@ -10,6 +10,9 @@ final class CapsuleStore: ObservableObject {
     @Published private(set) var capsules: [TimeCapsule] = []
     @Published private(set) var lastError: String?
 
+    /// 刚封存好的那颗胶囊：首页用它递上「分享封存纪念卡」。
+    @Published private(set) var lastSealedID: UUID?
+
     private let fileName = "capsules.json"
     private let seedKey = "epochseal.seeded.v2"
 
@@ -128,6 +131,7 @@ final class CapsuleStore: ObservableObject {
                               sealedWithStandardTime: standardTime)
         capsules.append(capsule)
         persist()
+        lastSealedID = capsule.id
         return capsule
     }
 

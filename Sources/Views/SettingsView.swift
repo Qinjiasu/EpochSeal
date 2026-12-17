@@ -11,6 +11,7 @@ struct SettingsView: View {
 
     @State private var showPaywall = false
     @State private var calibrating = false
+    @State private var shareItems: ShareItems?
 
     private var versionText: String {
         let info = Bundle.main.infoDictionary
@@ -24,6 +25,7 @@ struct SettingsView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     proCard
+                    appearanceCard
                     clockCard
                     notifyCard
                     privacyCard
@@ -50,6 +52,11 @@ struct SettingsView: View {
             }
             .sheet(isPresented: $showPaywall) {
                 ProPaywallView(reason: "解锁无限胶囊、图片附件与到期通知")
+                    .appAppearance()
+            }
+            .sheet(item: $shareItems) { payload in
+                ActivityShareSheet(items: payload.items)
+                    .appAppearance()
             }
             .task {
                 await notifier.refreshStatus()
@@ -107,6 +114,24 @@ struct SettingsView: View {
             )
         }
         .buttonStyle(.plain)
+    }
+
+    // MARK: - 外观
+
+    private var appearanceCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionLabel(title: "APPEARANCE · 白天 / 晚上")
+            AppearancePicker()
+            Text("「白天 / 晚上」是手动切的，不跟着手机变；选「跟随系统」就按 iPhone 的深色模式走。顶栏右上角的 ☀️ / 🌙 也能一键换。")
+                .font(.system(size: 11.5))
+                .foregroundStyle(Theme.muted)
+                .fixedSize(horizontal: false, vertical: true)
+                .lineSpacing(2)
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 16).fill(Theme.card))
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.line, lineWidth: 1))
     }
 
     // MARK: - 标准时间
@@ -240,6 +265,10 @@ struct SettingsView: View {
 
     private var linksCard: some View {
         VStack(spacing: 0) {
+            linkRow(title: "推荐给朋友", symbol: "square.and.arrow.up") {
+                shareItems = ShareItems(items: [SealShare.invite])
+            }
+            Rectangle().fill(Theme.line2).frame(height: 1)
             linkRow(title: "隐私政策", symbol: "hand.raised") {
                 openURL(URL(string: "https://qinjiasu.github.io/EpochSeal/privacy-policy.html")!)
             }

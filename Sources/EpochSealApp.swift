@@ -6,6 +6,7 @@ struct EpochSealApp: App {
     @StateObject private var storeManager = StoreManager.shared
     @StateObject private var clock = NetworkClock.shared
     @StateObject private var notifier = SealNotifier.shared
+    @StateObject private var appearance = AppearanceStore.shared
 
     var body: some Scene {
         WindowGroup {
@@ -14,8 +15,9 @@ struct EpochSealApp: App {
                 .environmentObject(storeManager)
                 .environmentObject(clock)
                 .environmentObject(notifier)
+                .environmentObject(appearance)
                 .tint(Theme.wax)
-                .preferredColorScheme(nil)
+                .preferredColorScheme(appearance.colorScheme)
         }
     }
 }

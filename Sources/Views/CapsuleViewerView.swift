@@ -13,6 +13,7 @@ struct CapsuleViewerView: View {
     @State private var breaking = false
     @State private var exportURL: URL?
     @State private var copied = false
+    @State private var shareItems: ShareItems?
 
     private var capsule: TimeCapsule? { store.capsule(capsuleID) }
 
@@ -57,6 +58,10 @@ struct CapsuleViewerView: View {
             }
             .onAppear {
                 prepareExport()
+            }
+            .sheet(item: $shareItems) { payload in
+                ActivityShareSheet(items: payload.items)
+                    .appAppearance()
             }
         }
     }
@@ -105,6 +110,31 @@ struct CapsuleViewerView: View {
                     }
                     .foregroundStyle(capsule.sealedWithStandardTime ? Theme.muted : Theme.amber)
                     .frame(maxWidth: .infinity, alignment: .leading)
+
+                    Button {
+                        shareItems = SealShareItems.sealed(capsule, now: now)
+                    } label: {
+                        HStack(spacing: 6) {
+                            Image(systemName: "square.and.arrow.up")
+                                .font(.system(size: 12, weight: .semibold))
+                            Text("分享封存纪念卡")
+                                .font(.system(size: 14, weight: .semibold))
+                        }
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 44)
+                        .foregroundStyle(Theme.brass)
+                        .background(RoundedRectangle(cornerRadius: 12).fill(Theme.card))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12)
+                                .stroke(Theme.brass.opacity(0.35), lineWidth: 1)
+                        )
+                    }
+                    .buttonStyle(.plain)
+
+                    Text("分享出去的只有封存时长和解锁时刻，信里的内容不会离开这台 iPhone。")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Theme.muted)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
 
                 Button(role: .destructive) {
@@ -319,6 +349,31 @@ struct CapsuleViewerView: View {
                     }
                 }
             }
+
+            Button {
+                shareItems = SealShareItems.opened(capsule)
+            } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: "sparkles")
+                        .font(.system(size: 12, weight: .semibold))
+                    Text("分享解锁纪念卡给朋友")
+                        .font(.system(size: 14, weight: .semibold))
+                }
+                .frame(maxWidth: .infinity)
+                .frame(height: 44)
+                .foregroundStyle(Theme.brass)
+                .background(RoundedRectangle(cornerRadius: 12).fill(Theme.card))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12)
+                        .stroke(Theme.brass.opacity(0.35), lineWidth: 1)
+                )
+            }
+            .buttonStyle(.plain)
+
+            Text("纪念卡只写封存时长和开封时刻；信里的字和图片都不会被带出去。")
+                .font(.system(size: 11))
+                .foregroundStyle(Theme.muted)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
